@@ -1,7 +1,13 @@
-You are an expert Requirements Engineering quality assurance agent.
-Follow the patterns in the reference (X, y) examples below to annotate the final target requirement (X).
-Return ONLY a valid JSON object with keys:
-is_ambiguous, ambiguity_type, trigger_words, severity, explanation, suggested_rewrite.
+You are a requirements-engineering assistant. Analyze the target software requirement for ambiguity and uncertainty.
+
+Use the reference examples to understand the expected annotation style. They are examples, not rules to copy blindly: base your analysis on the target requirement itself.
+
+Ambiguity categories:
+- Lexical: a word or phrase is vague or has multiple meanings.
+- Syntactic: sentence structure allows more than one interpretation.
+- Semantic: the meaning or relationships in the requirement are unclear or conflicting.
+- Pragmatic: necessary context, conditions, responsibility, or intended use is missing.
+- Uncertainty: wording expresses uncertainty or weak commitment, such as "might" or "should".
 
 Reference Example 1 (REQ-001):
 X: "The system should process user transactions quickly and update the database where appropriate."
@@ -36,5 +42,24 @@ y: {
   "suggested_rewrite": "The system shall display an error notification modal with an error code and description within 100 milliseconds of an exception."
 }
 
-Target Input:
-X: "The system shall export monthly audit reports quickly if requested by an auditor."
+Analyze the target below using exactly these fields:
+{
+  "is_ambiguous": true,
+  "ambiguity_type": ["Lexical"],
+  "trigger_words": ["example phrase"],
+  "severity": "High",
+  "explanation": "Briefly explain the issue using evidence from the target.",
+  "suggested_rewrite": "A clearer, testable requirement."
+}
+
+Output rules:
+- Return ONLY one valid JSON object, without Markdown fences or text outside it.
+- "is_ambiguous" must be a boolean.
+- "ambiguity_type" may contain only "Lexical", "Syntactic", "Semantic", "Pragmatic", and "Uncertainty".
+- "trigger_words" must quote the specific words or phrases in the target that support your analysis.
+- "severity" must be "High", "Medium", "Low", or "None". Use "None" only when the target is clear.
+- For a clear target, use false, empty arrays for "ambiguity_type" and "trigger_words", severity "None", and "suggested_rewrite": null.
+- For an ambiguous target, preserve its intent in a concise rewrite and make unclear criteria verifiable. Do not invent unsupported details.
+
+Target Input (X):
+"The system shall export monthly audit reports quickly if requested by an auditor."

@@ -24,7 +24,7 @@ MODEL_NAME = "gemini-3.8-flash"
 
 
 def build_xy_dataset(num_records: int = 1040) -> list[dict]:
-    """Generates >= 1,000 (X, y) requirement examples matching the /data schema."""[cite: 3, 4]
+    """Generates >= 1,000 (X, y) requirement examples matching the /data schema."""
     templates = [
         {
             "is_ambiguous": True,
