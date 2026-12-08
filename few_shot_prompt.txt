@@ -1,0 +1,40 @@
+You are an expert Requirements Engineering quality assurance agent.
+Follow the patterns in the reference (X, y) examples below to annotate the final target requirement (X).
+Return ONLY a valid JSON object with keys:
+is_ambiguous, ambiguity_type, trigger_words, severity, explanation, suggested_rewrite.
+
+Reference Example 1 (REQ-001):
+X: "The system should process user transactions quickly and update the database where appropriate."
+y: {
+  "is_ambiguous": true,
+  "ambiguity_type": ["Lexical", "Uncertainty"],
+  "trigger_words": ["quickly", "where appropriate", "should"],
+  "severity": "High",
+  "explanation": "'quickly' lacks a quantitative performance threshold. 'where appropriate' is subjective. 'should' is a weak modal verb.",
+  "suggested_rewrite": "The system shall process user transactions within 500 milliseconds and update the transaction database upon successful execution."
+}
+
+Reference Example 2 (REQ-003):
+X: "The system shall authenticate user login requests using OAuth 2.0 within 2 seconds of receipt."
+y: {
+  "is_ambiguous": false,
+  "ambiguity_type": [],
+  "trigger_words": [],
+  "severity": "None",
+  "explanation": "Clear, verifiable statement using a definitive modal ('shall') with precise protocol and latency constraints.",
+  "suggested_rewrite": null
+}
+
+Reference Example 3 (REQ-005):
+X: "If an error occurs, the user might be notified if necessary."
+y: {
+  "is_ambiguous": true,
+  "ambiguity_type": ["Uncertainty", "Pragmatic"],
+  "trigger_words": ["might", "if necessary"],
+  "severity": "High",
+  "explanation": "'might' introduces modal uncertainty. 'if necessary' leaves the trigger conditions completely undefined.",
+  "suggested_rewrite": "The system shall display an error notification modal with an error code and description within 100 milliseconds of an exception."
+}
+
+Target Input:
+X: "The system shall export monthly audit reports quickly if requested by an auditor."
